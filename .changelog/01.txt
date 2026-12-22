@@ -1,0 +1,2 @@
+fix
+Call the bootstrap lifecycle of applications that do not export init
