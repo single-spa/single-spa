@@ -121,7 +121,11 @@ export function toLoadPromise(
           }
 
           appBeingLoaded.status = AppOrParcelStatus.NOT_INITIALIZED;
-          appBeingLoaded.init = flattenFnArray(lifecycles, "init", false);
+          appBeingLoaded.init = flattenFnArray(
+            lifecycles,
+            lifecycles.init ? "init" : "bootstrap",
+            false,
+          );
           appBeingLoaded.mount = flattenFnArray(lifecycles, "mount", false);
           appBeingLoaded.unmount = flattenFnArray(lifecycles, "unmount", false);
           appBeingLoaded.unload = flattenFnArray(lifecycles, "unload", false);
